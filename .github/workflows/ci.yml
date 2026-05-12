@@ -3,10 +3,16 @@ name: UI CI
 on:
   pull_request:
     branches:
-      - main
+      - production
   push:
     branches:
-      - main
+      - production
+
+# Default-deny: jobs that need write scopes must opt up explicitly.
+# Prevents the GitHub Actions Cache poisoning + OIDC-token-write attack chain
+# documented in the May 2026 TanStack supply-chain compromise.
+permissions:
+  contents: read
 
 jobs:
   lint:
